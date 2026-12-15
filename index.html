@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShinyGate — Serverless Shiny App Showcase</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --badge: #0f766e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+
+    .btn-outline {
+      border-color: var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 3rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Architecture Strip */
+    .pillars {
+      max-width: 1100px;
+      margin: 0 auto 3.5rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .pillar h3 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .pillar p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Showcase Gallery */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-header h2 { font-size: 1.4rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card h3 { font-size: 1.15rem; }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .copy-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .copy-link:hover { color: var(--text); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="./" class="brand">Shiny<span>Gate</span></a>
+      <div class="nav-actions">
+        <a href="https://github.com/shinygate/shinygate.github.io" target="_blank" rel="noopener" class="btn btn-outline">Use Template</a>
+        <a href="./manage/" class="btn btn-primary">Manage Apps</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Interactive Shiny Apps.<br>Zero Server Cost. Private Source.</h1>
+    <p>
+      Host your public showcase on GitHub Pages while keeping your R &amp; Python source code and datasets locked inside a private repository. Visitors click Play to spin up ephemeral compute on demand.
+    </p>
+    <div class="hero-buttons">
+      <a href="#showcase" class="btn btn-primary">Explore Live Demos</a>
+      <a href="./manage/" class="btn btn-outline">Owner Setup &amp; Login</a>
+    </div>
+  </section>
+
+  <section class="pillars">
+    <div class="pillar">
+      <h3>1. Static Public Frontend</h3>
+      <p>Fast, customizable GitHub Pages gallery with dedicated shareable URLs for every app.</p>
+    </div>
+    <div class="pillar">
+      <h3>2. Private Compute Vault</h3>
+      <p>Your <code>.R</code> / <code>.py</code> scripts and raw data stay in a private repo—never exposed to visitors.</p>
+    </div>
+    <div class="pillar">
+      <h3>3. Ephemeral Cloud Runners</h3>
+      <p>Cloudflare Workers trigger on-demand GitHub Actions runners with zero idle hosting fees.</p>
+    </div>
+  </section>
+
+  <main id="showcase">
+    <div class="section-header">
+      <h2>Featured Showcase Apps</h2>
+      <span id="app-count" style="color: var(--muted); font-size: 0.9rem;"></span>
+    </div>
+    <div class="grid" id="app-grid"></div>
+  </main>
+
+  <footer>
+    Powered by <strong>ShinyGate</strong> &mdash; Clone this repository to launch your own private-compute Shiny showcase.
+  </footer>
+
+  <script>
+    // Dummy showcase examples used until apps.json is populated by /manage/
+    const DUMMY_APPS = [
+      {
+        id: "demo-kinetics",
+        title: "Enzyme Kinetics Explorer",
+        runtime: "R Shiny",
+        description: "Interactive Michaelis-Menten curve fitting with custom substrate inhibition parameters and downloadable plots.",
+        url: "./apps/demo-kinetics/"
+      },
+      {
+        id: "demo-proteomics",
+        title: "Volcano Plot & Pathway Viewer",
+        runtime: "R Shiny",
+        description: "Filter differential expression thresholds dynamically and inspect enriched biological pathways in real time.",
+        url: "./apps/demo-proteomics/"
+      },
+      {
+        id: "demo-forecast",
+        title: "Demand & Inventory Simulator",
+        runtime: "Python Shiny",
+        description: "Monte Carlo safety-stock simulator modeling lead-time variance across multi-region warehouses.",
+        url: "./apps/demo-forecast/"
+      }
+    ];
+
+    function renderCards(apps, isDummy = false) {
+      const grid = document.getElementById("app-grid");
+      const count = document.getElementById("app-count");
+      count.textContent = `${apps.length} app${apps.length === 1 ? "" : "s"}${isDummy ? " (Sample Placeholders)" : ""}`;
+
+      grid.innerHTML = apps.map(app => {
+        const shareUrl = new URL(app.url || `./apps/${app.id}/`, window.location.href).href;
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <h3>${escapeHtml(app.title)}</h3>
+                <span class="tag">${escapeHtml(app.runtime || "Shiny")}</span>
+              </div>
+              <p>${escapeHtml(app.description)}</p>
+            </div>
+            <div class="card-footer">
+              <a href="${escapeHtml(app.url || `./apps/${app.id}/`)}" class="btn btn-primary">▶ Play App</a>
+              <button class="copy-link" onclick="copyShareUrl('${shareUrl}', this)">Copy Share Link</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function copyShareUrl(url, btn) {
+      navigator.clipboard.writeText(url).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = prev), 1500);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    async function loadShowcase() {
+      try {
+        const res = await fetch("./apps.json", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            renderCards(data, false);
+            return;
+          }
+        }
+      } catch (_) {
+        // Fallback to dummy examples if apps.json doesn't exist yet
+      }
+      renderCards(DUMMY_APPS, true);
+    }
+
+    loadShowcase();
+  </script>
+</body>
+</html>
