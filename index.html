@@ -1,936 +1,621 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShinyGate — Serverless Shiny App Showcase</title>
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShinyGate — Serverless R &amp; Python Shiny Showcase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#006781',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DEF4FF',
+        'light-on-secondary-container': '#004D62',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F9F9F7',
+        'light-on-background': '#1A1C1B',
+        'light-surface': '#F9F9F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F2',
+        'light-surface-container': '#EEEEEC',
+        'light-surface-container-high': '#E8E8E6',
+        'light-surface-container-highest': '#E2E3E1',
+        'light-on-surface': '#1A1C1B',
+        'light-on-surface-variant': '#454746',
+        'light-outline': '#767776',
+        'light-outline-variant': '#E2E3E1',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#81D1F0',
+        'dark-on-secondary': '#003544',
+        'dark-secondary-container': '#006F8A',
+        'dark-on-secondary-container': '#BEEBFF',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#121413',
+        'dark-on-background': '#E2E3E1',
+        'dark-surface': '#121413',
+        'dark-surface-container-lowest': '#0D0F0E',
+        'dark-surface-container-low': '#1A1C1B',
+        'dark-surface-container': '#1E201F',
+        'dark-surface-container-high': '#282A29',
+        'dark-surface-container-highest': '#333534',
+        'dark-on-surface': '#E2E3E1',
+        'dark-on-surface-variant': '#ABABAA',
+        'dark-outline': '#90918F',
+        'dark-outline-variant': '#2F3130',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+        'micro': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'micro-xs': ['10px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-subtle: #f1f5f9;
-      --border: #e2e8f0;
-      --border-hover: #cbd5e1;
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --muted: #64748b;
-      --primary: #0284c7;
-      --primary-hover: #0369a1;
-      --primary-soft: #e0f2fe;
-      --accent-warm: #ea580c;
-      --accent-warm-soft: #ffedd5;
-      --accent-emerald: #0d9488;
-      --accent-emerald-soft: #ccfbf1;
-      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 20px 35px -8px rgba(15, 23, 42, 0.12), 0 8px 16px -6px rgba(15, 23, 42, 0.06);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Two-Panel Split Shell */
-    .split-layout {
-      display: flex;
-      min-height: 100vh;
-      width: 100%;
-    }
-
-    /* Left 33% Fixed Visual Panel */
-    .left-panel {
-      width: 33.333%;
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      z-index: 20;
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
       overflow: hidden;
-      background: #0f172a;
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .left-bg-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      z-index: 1;
-      filter: brightness(0.92) contrast(1.04);
-    }
-
-    /* Gradient scrim for crisp legibility over vibrant chart artwork */
-    .left-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background: linear-gradient(
-        180deg,
-        rgba(15, 23, 42, 0.58) 0%,
-        rgba(15, 23, 42, 0.25) 42%,
-        rgba(15, 23, 42, 0.86) 82%,
-        rgba(15, 23, 42, 0.96) 100%
-      );
-    }
-
-    .left-content {
-      position: relative;
-      z-index: 3;
-      height: 100%;
-      padding: 2.25rem 2.25rem 2.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      color: #ffffff;
-    }
-
-    .left-top-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      align-self: flex-start;
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #f8fafc;
-    }
-
-    .left-top-badge .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #38bdf8;
-      box-shadow: 0 0 8px #38bdf8;
-    }
-
-    .left-brand-block {
-      background: rgba(15, 23, 42, 0.48);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 18px;
-      padding: 1.75rem;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
-    }
-
-    .left-brand-title {
-      font-size: clamp(2rem, 2.8vw, 2.75rem);
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      line-height: 1.05;
-      margin-bottom: 0.85rem;
-      color: #ffffff;
-      text-transform: uppercase;
-    }
-
-    .left-brand-title span {
-      background: linear-gradient(135deg, #38bdf8 10%, #fb923c 90%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .left-brand-desc {
-      font-size: 0.96rem;
-      line-height: 1.6;
-      color: rgba(241, 245, 249, 0.92);
-      margin-bottom: 1.35rem;
-    }
-
-    .left-meta-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .left-meta-pill {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.3rem 0.7rem;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.12);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    /* Right 67% Scrollable Content Panel */
-    .right-panel {
-      width: 66.667%;
-      margin-left: 33.333%;
-      min-height: 100vh;
-      background: var(--bg);
-      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-      background-size: 24px 24px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Top Action Bar inside Right Panel */
-    header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      position: sticky;
-      top: 0;
-      z-index: 15;
-    }
-
-    .nav-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0.95rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .nav-status {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .nav-status .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-emerald);
-    }
-
-    .nav-actions {
-      display: flex;
-      gap: 0.75rem;
-      align-items: center;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 0.55rem 1.15rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.18s ease;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 1px 3px rgba(2, 132, 199, 0.25);
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
-    }
-
-    .btn-outline {
-      border-color: var(--border);
-      color: var(--text);
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--border-hover);
-      background: var(--surface-subtle);
-    }
-
-    /* Right Panel Main Container */
-    .right-container {
-      max-width: 960px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 2.25rem 2rem 4rem;
-      flex-grow: 1;
-    }
-
-    /* Compact Architecture Strip */
-    .flow-banner {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 1.25rem;
-      margin-bottom: 1.5rem;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .flow-steps {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .flow-node {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.3rem 0.7rem;
-      border-radius: 7px;
-    }
-
-    .flow-node.pub { background: var(--primary-soft); color: var(--primary-hover); }
-    .flow-node.wrk { background: var(--accent-warm-soft); color: #c2410c; }
-    .flow-node.prv { background: var(--accent-emerald-soft); color: #0f766e; }
-
-    /* Three Pillars */
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin-bottom: 2.75rem;
-    }
-
-    .pillar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.2rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .pillar-header {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .pillar-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .pillar-icon.sky { background: var(--primary-soft); color: var(--primary); }
-    .pillar-icon.emerald { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
-    .pillar-icon.warm { background: var(--accent-warm-soft); color: var(--accent-warm); }
-
-    .pillar h3 {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .pillar p {
-      font-size: 0.83rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .pillar code {
-      background: var(--surface-subtle);
-      padding: 0.08rem 0.3rem;
-      border-radius: 4px;
-      font-size: 0.78rem;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    /* Detailed Free Tier & Use Cases Section */
-    .details-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 1.35rem;
-      margin-bottom: 2.75rem;
-    }
-
-    .info-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.4rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .info-panel h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 0.45rem;
-      color: var(--text);
-    }
-
-    .info-panel .panel-sub {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      margin-bottom: 1rem;
-    }
-
-    .feature-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .feature-list li {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      padding-left: 1rem;
-      border-left: 2.5px solid var(--primary);
-    }
-
-    .feature-list li.warm-border {
-      border-left-color: var(--accent-warm);
-    }
-
-    .feature-list li strong {
-      color: var(--text);
-      display: block;
-      margin-bottom: 0.1rem;
-    }
-
-    .use-case-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 1rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--surface-subtle);
-    }
-
-    .use-chip {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
-    }
-
-    /* Showcase Gallery */
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.85rem;
-    }
-
-    .section-header h2 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .section-header p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 1.35rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-lg);
-      border-color: #fed7aa;
-    }
-
-    .card-banner {
-      height: 112px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .card-body {
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-      justify-content: space-between;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.5rem;
-      margin-bottom: 0.6rem;
-    }
-
-    .card h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary-hover);
       white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
     }
-
-    .tag.python {
-      background: var(--accent-warm-soft);
-      color: #c2410c;
-    }
-
-    .card p {
-      color: var(--text-secondary);
-      font-size: 0.87rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      padding-top: 0.8rem;
-      border-top: 1px solid var(--surface-subtle);
-    }
-
-    .copy-link {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.35rem 0.5rem;
-      border-radius: 6px;
-      transition: all 0.15s ease;
-    }
-
-    .copy-link:hover {
-      color: var(--text);
-      background: var(--surface-subtle);
-    }
-
-    footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      text-align: center;
-      padding: 1.5rem 2rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    /* Responsive Collapse for Tablets & Mobile */
-    @media (max-width: 960px) {
-      .split-layout {
-        flex-direction: column;
-      }
-      .left-panel {
-        position: relative;
-        width: 100%;
-        min-height: 440px;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
-      .right-panel {
-        width: 100%;
-        margin-left: 0;
-      }
-      .pillars,
-      .details-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    [hidden] { display: none !important; }
   </style>
 </head>
-<body>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-  <div class="split-layout">
-    <!-- LEFT PANEL (33%): Artwork + SHINY GATE Overlay -->
-    <aside class="left-panel">
-      <img
-        class="left-bg-img"
-        src="lib/panel.jpg"
-        onerror="this.onerror=null; this.src='https://placehold.co/720x1280/0f172a/38bdf8?text=SHINY+GATE';"
-        alt="Vibrant 3D Data Visualization"
-      />
-      <div class="left-overlay"></div>
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="9" height="9" rx="1.5" fill="#903F00"></rect>
+            <rect x="13" y="2" width="9" height="9" rx="1.5" stroke="#006781" stroke-width="2"></rect>
+            <rect x="2" y="13" width="9" height="9" rx="1.5" stroke="#1A1C1B" stroke-width="2"></rect>
+            <rect x="13" y="13" width="9" height="9" rx="1.5" fill="#006781"></rect>
+          </svg>
+          <span class="font-headline text-title-md text-light-on-surface tracking-tight" data-design-text-token="title-md">SHINY GATE</span>
+        </a>
 
-      <div class="left-content">
-        <div class="left-top-badge">
-          <span class="dot"></span>
-          <span>Serverless Shiny Showcase</span>
-        </div>
+        <nav aria-label="Primary actions" class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-secondary -->
+          <a href="https://github.com/shinygate/shinygate.github.io" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm px-gutter-sm sm:px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="hidden sm:inline-block material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+            <span data-design-text-token="label-lg">Use Template</span>
+          </a>
 
-        <div class="left-brand-block">
-          <h1 class="left-brand-title">SHINY <span>GATE</span></h1>
-          <p class="left-brand-desc">
-            Zero-cost, serverless R &amp; Python Shiny app showcase hosted on GitHub Pages with private source isolation via GitHub Actions and Cloudflare Workers. Connect any fresh private storage repo without pre-existing structure, and freely customize this public page for your branding without affecting app setup.
-          </p>
-          <div class="left-meta-pills">
-            <span class="left-meta-pill">GitHub Pages UI</span>
-            <span class="left-meta-pill">Repo-Agnostic Vault</span>
-            <span class="left-meta-pill">Brand-Ready Frontend</span>
-            <span class="left-meta-pill">On-Demand Compute</span>
-          </div>
-        </div>
+          <!-- COMPONENT: button-primary -->
+          <a href="https://shinygate.github.io/manage/" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm px-gutter-sm sm:px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="hidden sm:inline-block material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg">Manage Apps</span>
+          </a>
+        </nav>
       </div>
-    </aside>
+    </header>
 
-    <!-- RIGHT PANEL (67%): Navigation, Architecture & App Gallery -->
-    <div class="right-panel">
-      <header>
-        <div class="nav-inner">
-          <div class="nav-status">
-            <span class="live-dot"></span>
-            <span>Public Showcase Portal</span>
+    <main id="top" class="flex-1">
+
+      <!-- Compact Editorial Hero + Inline Architecture Pipeline -->
+      <section class="border-b border-light-outline-variant bg-light-surface">
+        <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <!-- Hero Copy -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+                SHINY GATE
+              </h1>
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                Zero-cost, serverless R &amp; Python Shiny app showcase hosted on GitHub Pages with private source isolation via GitHub Actions and Cloudflare Workers. Connect any fresh private storage repo without pre-existing structure, and freely customize this public page for your branding without affecting app setup.
+              </p>
+
+              <!-- 4 Core Capability Tags -->
+              <ul class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-gutter-sm pt-gutter-xs" aria-label="Core capabilities">
+                <li class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest">
+                  <span class="material-symbols-outlined text-label-lg text-light-secondary" aria-hidden="true">public</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">GitHub Pages UI</span>
+                </li>
+                <li class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest">
+                  <span class="material-symbols-outlined text-label-lg text-light-secondary" aria-hidden="true">lock</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Repo-Agnostic Vault</span>
+                </li>
+                <li class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">palette</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Brand-Ready Frontend</span>
+                </li>
+                <li class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">bolt</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">On-Demand Compute</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Hero Architectural Image -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-xs">
+              <div class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm">
+                <img src="lib/panel.jpg" alt="Isometric architectural illustration of data columns representing serverless Shiny compute" class="w-full h-64 md:h-72 object-cover rounded">
+              </div>
+              <p class="text-right font-micro text-micro-xs text-light-on-surface-variant" data-design-text-token="micro-xs">
+                Image by <a href="https://stockcake.com/i/dynamic-data-dashboard_2123642_1356025">StockCake</a>
+              </p>
+            </div>
           </div>
-          <div class="nav-actions">
-            <a href="https://github.com/shinygate/shinygate.github.io" target="_blank" rel="noopener" class="btn btn-outline">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-              </svg>
-              Use Template
-            </a>
-            <a href="./manage/" class="btn btn-primary">Manage Apps</a>
+
+          <!-- Inline Architecture Pipeline -->
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md md:px-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase tracking-wider shrink-0" data-design-text-token="mono-sm">
+              Architecture
+            </span>
+            <ol class="flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md">
+              <li class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+                <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">1. Public Pages UI</span>
+              </li>
+              <li aria-hidden="true" class="text-light-on-surface-variant font-mono text-mono-sm">→</li>
+              <li class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+                <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">2. Cloudflare Worker</span>
+              </li>
+              <li aria-hidden="true" class="text-light-on-surface-variant font-mono text-mono-sm">→</li>
+              <li class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container">
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">3. Private Repo Runner</span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- 3 Core Pillars -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-secondary text-headline-md" aria-hidden="true">palette</span>
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Brandable Frontend</h2>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Customize this GitHub Pages layout and branding freely without disrupting <code class="font-mono text-mono-sm text-light-on-surface bg-light-surface-container-low px-gutter-xs rounded-sm">./manage/</code> or app routes.
+                </p>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-secondary text-headline-md" aria-hidden="true">folder_off</span>
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Agnostic Private Vault</h2>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Point to any empty private repo without pre-defined folders; <code class="font-mono text-mono-sm text-light-on-surface bg-light-surface-container-low px-gutter-xs rounded-sm">.R</code> / <code class="font-mono text-mono-sm text-light-on-surface bg-light-surface-container-low px-gutter-xs rounded-sm">.py</code> code stays isolated.
+                </p>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">bolt</span>
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Zero Idle Cost</h2>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Ephemeral GitHub Actions runners boot on click and shut down when idle.
+                </p>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Tabbed Infrastructure & Practical Uses Section -->
+      <section class="border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-section">
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+            <div role="tablist" aria-label="Platform capabilities and use cases" class="flex items-center gap-gutter-lg border-b border-light-outline-variant mb-gutter-lg">
+              <button role="tab" id="tab-tiers" aria-selected="true" aria-controls="panel-tiers" tabindex="0" class="pb-gutter-sm border-b-2 border-light-primary text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg">Built on Free GitHub &amp; Edge Tiers</span>
+              </button>
+              <button role="tab" id="tab-uses" aria-selected="false" aria-controls="panel-uses" tabindex="-1" class="pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg">Practical Uses</span>
+              </button>
+            </div>
+
+            <!-- Panel 1: Free GitHub & Edge Tiers -->
+            <div role="tabpanel" id="panel-tiers" aria-labelledby="tab-tiers" tabindex="0" class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                  Built on Free GitHub &amp; Edge Tiers
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                  Designed for solo builders, researchers, and data teams who want interactive apps without paying for always-on servers or exceeding free-tier app caps.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg pt-gutter-md border-t border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                    Free GitHub Pages Hosting &amp; Safe Branding
+                  </h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Serves your public showcase at zero cost with automatic HTTPS. Redesign styles, logos, and copy here freely while keeping app publishing and routing intact.
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                    Free GitHub Actions Compute Minutes
+                  </h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Runs R or Python Shiny apps inside a private repository on demand rather than burning paid hours while nobody is visiting.
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                    Structure-Agnostic Private Storage Repo
+                  </h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Use any newly created private repository with zero prior folder layout—keep <code class="font-mono text-mono-sm text-light-on-surface bg-light-surface-container-low px-gutter-xs rounded-sm">.R</code> / <code class="font-mono text-mono-sm text-light-on-surface bg-light-surface-container-low px-gutter-xs rounded-sm">.py</code> scripts, models, and raw datasets private while sharing clean public app URLs.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Practical Uses -->
+            <div role="tabpanel" id="panel-uses" aria-labelledby="tab-uses" tabindex="0" hidden class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                  Practical Uses
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                  Ideal whenever you need shareable interactive demos without maintaining Linux VMs or paying monthly PaaS subscriptions.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg pt-gutter-md border-t border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                    Portfolio &amp; Client Demos
+                  </h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Share live interactive dashboards with hiring managers or clients while keeping underlying code private.
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                    Research &amp; Lab Companions
+                  </h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Pair papers or datasets with clickable parameter explorers so reviewers can test assumptions directly.
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                    Internal Analytics &amp; Prototyping
+                  </h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Test Shiny ideas rapidly before promoting high-traffic tools to dedicated infrastructure.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Data Science Portfolios</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Bioinformatics &amp; Stats</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Financial Models</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Teaching &amp; Labs</span>
+              </div>
+            </div>
           </div>
         </div>
-      </header>
+      </section>
 
-      <div class="right-container">
-        <!-- Architecture Flow Strip -->
-        <div class="flow-banner">
-          <span style="font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;">
-            Architecture
-          </span>
-          <div class="flow-steps">
-            <span class="flow-node pub">1. Public Pages UI</span>
-            <span style="color: var(--muted);">&rarr;</span>
-            <span class="flow-node wrk">2. Cloudflare Worker</span>
-            <span style="color: var(--muted);">&rarr;</span>
-            <span class="flow-node prv">3. Private Repo Runner</span>
+      <!-- Featured Showcase Apps Gallery -->
+      <section class="bg-light-surface">
+        <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-section flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                Featured Showcase Apps
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Click Play on any card to spin up an interactive session
+              </p>
+            </div>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-mono text-mono-sm self-start sm:self-auto">
+              <span data-design-text-token="mono-sm">3 apps (Sample Placeholders)</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- App 1: Enzyme Kinetics Explorer -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="rounded bg-light-surface-container-low border border-light-outline-variant h-32 flex items-center justify-center p-gutter-md">
+                  <svg viewBox="0 0 220 80" class="w-full h-full" aria-hidden="true">
+                    <line x1="16" y1="68" x2="204" y2="68" stroke="#E2E3E1" stroke-width="1.5"></line>
+                    <line x1="16" y1="12" x2="16" y2="68" stroke="#E2E3E1" stroke-width="1.5"></line>
+                    <path d="M16 68 Q 52 24, 200 18" fill="none" stroke="#006781" stroke-width="2.5" stroke-linecap="round"></path>
+                    <path d="M16 68 Q 68 38, 200 32" fill="none" stroke="#903F00" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"></path>
+                    <circle cx="52" cy="40" r="3.5" fill="#FFFFFF" stroke="#006781" stroke-width="2"></circle>
+                    <circle cx="110" cy="24" r="3.5" fill="#FFFFFF" stroke="#006781" stroke-width="2"></circle>
+                    <circle cx="172" cy="19" r="3.5" fill="#FFFFFF" stroke="#006781" stroke-width="2"></circle>
+                  </svg>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <header class="flex items-start justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Enzyme Kinetics Explorer</h3>
+                    <!-- COMPONENT: badge-status -->
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm shrink-0">
+                      <span data-design-text-token="mono-sm">R Shiny</span>
+                    </span>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Interactive Michaelis-Menten curve fitting with custom substrate inhibition parameters and downloadable plots.
+                  </p>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+                <a href="https://shinygate.github.io/apps/demo-kinetics/" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  <span data-design-text-token="label-lg">Play App</span>
+                </a>
+                <button type="button" data-share-url="https://shinygate.github.io/apps/demo-kinetics/" class="share-link-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>
+                  <span data-design-text-token="label-lg">Share Link</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- App 2: Volcano Plot & Pathway Viewer -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="rounded bg-light-surface-container-low border border-light-outline-variant h-32 flex items-center justify-center p-gutter-md">
+                  <svg viewBox="0 0 220 80" class="w-full h-full" aria-hidden="true">
+                    <line x1="110" y1="10" x2="110" y2="70" stroke="#C6C7C5" stroke-width="1" stroke-dasharray="3 3"></line>
+                    <line x1="20" y1="46" x2="200" y2="46" stroke="#C6C7C5" stroke-width="1" stroke-dasharray="3 3"></line>
+                    <circle cx="56" cy="24" r="4" fill="#006781"></circle>
+                    <circle cx="68" cy="30" r="3" fill="#006781"></circle>
+                    <circle cx="48" cy="34" r="3" fill="#006781"></circle>
+                    <circle cx="164" cy="22" r="4" fill="#903F00"></circle>
+                    <circle cx="154" cy="32" r="3" fill="#903F00"></circle>
+                    <circle cx="174" cy="30" r="3" fill="#903F00"></circle>
+                    <circle cx="102" cy="58" r="2.5" fill="#767776"></circle>
+                    <circle cx="118" cy="60" r="2.5" fill="#767776"></circle>
+                    <circle cx="110" cy="54" r="2.5" fill="#767776"></circle>
+                  </svg>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <header class="flex items-start justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Volcano Plot &amp; Pathway Viewer</h3>
+                    <!-- COMPONENT: badge-status -->
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm shrink-0">
+                      <span data-design-text-token="mono-sm">R Shiny</span>
+                    </span>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Filter differential expression thresholds dynamically and inspect enriched biological pathways in real time.
+                  </p>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+                <a href="https://shinygate.github.io/apps/demo-proteomics/" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  <span data-design-text-token="label-lg">Play App</span>
+                </a>
+                <button type="button" data-share-url="https://shinygate.github.io/apps/demo-proteomics/" class="share-link-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>
+                  <span data-design-text-token="label-lg">Share Link</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- App 3: Demand & Inventory Simulator -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="rounded bg-light-surface-container-low border border-light-outline-variant h-32 flex items-center justify-center p-gutter-md">
+                  <svg viewBox="0 0 220 80" class="w-full h-full" aria-hidden="true">
+                    <rect x="34" y="44" width="16" height="24" rx="2" fill="#006781" opacity="0.5"></rect>
+                    <rect x="60" y="34" width="16" height="34" rx="2" fill="#006781" opacity="0.75"></rect>
+                    <rect x="86" y="20" width="16" height="48" rx="2" fill="#903F00"></rect>
+                    <rect x="112" y="14" width="16" height="54" rx="2" fill="#B45309"></rect>
+                    <rect x="138" y="26" width="16" height="42" rx="2" fill="#903F00"></rect>
+                    <rect x="164" y="40" width="16" height="28" rx="2" fill="#006781" opacity="0.65"></rect>
+                  </svg>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <header class="flex items-start justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Demand &amp; Inventory Simulator</h3>
+                    <!-- COMPONENT: badge-status -->
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm shrink-0">
+                      <span data-design-text-token="mono-sm">Python Shiny</span>
+                    </span>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Monte Carlo safety-stock simulator modeling lead-time variance across multi-region warehouses.
+                  </p>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+                <a href="https://shinygate.github.io/apps/demo-forecast/" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  <span data-design-text-token="label-lg">Play App</span>
+                </a>
+                <button type="button" data-share-url="https://shinygate.github.io/apps/demo-forecast/" class="share-link-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>
+                  <span data-design-text-token="label-lg">Share Link</span>
+                </button>
+              </footer>
+            </article>
+
           </div>
         </div>
+      </section>
 
-        <!-- Three Core Pillars -->
-        <div class="pillars">
-          <div class="pillar">
-            <div class="pillar-header">
-              <div class="pillar-icon sky">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                  <line x1="3" y1="9" x2="21" y2="9"></line>
-                  <line x1="9" y1="21" x2="9" y2="9"></line>
-                </svg>
-              </div>
-              <h3>Brandable Frontend</h3>
-            </div>
-            <p>Customize this GitHub Pages layout and branding freely without disrupting <code>./manage/</code> or app routes.</p>
-          </div>
+    </main>
 
-          <div class="pillar">
-            <div class="pillar-header">
-              <div class="pillar-icon emerald">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                </svg>
-              </div>
-              <h3>Agnostic Private Vault</h3>
-            </div>
-            <p>Point to any empty private repo without pre-defined folders; <code>.R</code> / <code>.py</code> code stays isolated.</p>
-          </div>
-
-          <div class="pillar">
-            <div class="pillar-header">
-              <div class="pillar-icon warm">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                </svg>
-              </div>
-              <h3>Zero Idle Cost</h3>
-            </div>
-            <p>Ephemeral GitHub Actions runners boot on click and shut down when idle.</p>
-          </div>
-        </div>
-
-        <!-- Free GitHub Stack & Common Use Cases -->
-        <section class="details-grid" aria-label="Free GitHub Stack and Use Cases">
-          <div class="info-panel">
-            <h3>Built on Free GitHub &amp; Edge Tiers</h3>
-            <p class="panel-sub">
-              Designed for solo builders, researchers, and data teams who want interactive apps without paying for always-on servers or exceeding free-tier app caps.
-            </p>
-            <ul class="feature-list">
-              <li>
-                <strong>Free GitHub Pages Hosting &amp; Safe Branding</strong>
-                Serves your public showcase at zero cost with automatic HTTPS. Redesign styles, logos, and copy here freely while keeping app publishing and routing intact.
-              </li>
-              <li>
-                <strong>Free GitHub Actions Compute Minutes</strong>
-                Runs R or Python Shiny apps inside a private repository on demand rather than burning paid hours while nobody is visiting.
-              </li>
-              <li>
-                <strong>Structure-Agnostic Private Storage Repo</strong>
-                Use any newly created private repository with zero prior folder layout—keep <code>.R</code> / <code>.py</code> scripts, models, and raw datasets private while sharing clean public app URLs.
-              </li>
-            </ul>
-          </div>
-
-          <div class="info-panel">
-            <h3>Practical Uses</h3>
-            <p class="panel-sub">
-              Ideal whenever you need shareable interactive demos without maintaining Linux VMs or paying monthly PaaS subscriptions.
-            </p>
-            <ul class="feature-list">
-              <li class="warm-border">
-                <strong>Portfolio &amp; Client Demos</strong>
-                Share live interactive dashboards with hiring managers or clients while keeping underlying code private.
-              </li>
-              <li class="warm-border">
-                <strong>Research &amp; Lab Companions</strong>
-                Pair papers or datasets with clickable parameter explorers so reviewers can test assumptions directly.
-              </li>
-              <li class="warm-border">
-                <strong>Internal Analytics &amp; Prototyping</strong>
-                Test Shiny ideas rapidly before promoting high-traffic tools to dedicated infrastructure.
-              </li>
-            </ul>
-            <div class="use-case-chips">
-              <span class="use-chip">Data Science Portfolios</span>
-              <span class="use-chip">Bioinformatics &amp; Stats</span>
-              <span class="use-chip">Financial Models</span>
-              <span class="use-chip">Teaching &amp; Labs</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- Showcase Gallery -->
-        <main id="showcase">
-          <div class="section-header">
-            <div>
-              <h2>Featured Showcase Apps</h2>
-              <p>Click Play on any card to spin up an interactive session</p>
-            </div>
-            <span id="app-count" style="color: var(--muted); font-size: 0.85rem; font-weight: 600;"></span>
-          </div>
-          <div class="grid" id="app-grid"></div>
-        </main>
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-md text-light-on-surface-variant text-center sm:text-left" data-design-text-token="body-md">
+          Powered by <strong class="font-title text-light-on-surface">ShinyGate</strong> — Clone this repository to launch your own private-compute Shiny showcase.
+        </p>
       </div>
+    </footer>
 
-      <footer>
-        Powered by <strong>ShinyGate</strong> &mdash; Clone this repository to launch your own private-compute Shiny showcase.
-      </footer>
-    </div>
   </div>
 
   <script>
-    const CARD_GRAPHICS = [
-      `<div class="card-banner" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);">
-        <svg width="220" height="76" viewBox="0 0 240 84" fill="none">
-          <line x1="20" y1="68" x2="220" y2="68" stroke="#bae6fd" stroke-width="1.5"/>
-          <line x1="20" y1="16" x2="20" y2="68" stroke="#bae6fd" stroke-width="1.5"/>
-          <path d="M22 66 C45 30, 85 22, 218 20" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
-          <path d="M22 66 C55 46, 105 38, 218 36" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4"/>
-          <circle cx="68" cy="33" r="4.5" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
-          <circle cx="135" cy="24" r="4.5" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
-        </svg>
-      </div>`,
-      `<div class="card-banner" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);">
-        <svg width="220" height="76" viewBox="0 0 240 84" fill="none">
-          <line x1="120" y1="12" x2="120" y2="72" stroke="#a7f3d0" stroke-width="1.5" stroke-dasharray="3 3"/>
-          <line x1="25" y1="48" x2="215" y2="48" stroke="#a7f3d0" stroke-width="1.5" stroke-dasharray="3 3"/>
-          <circle cx="52" cy="24" r="5" fill="#059669"/>
-          <circle cx="68" cy="34" r="4" fill="#10b981"/>
-          <circle cx="42" cy="36" r="3.5" fill="#059669"/>
-          <circle cx="188" cy="20" r="5.5" fill="#0284c7"/>
-          <circle cx="174" cy="32" r="4" fill="#0ea5e9"/>
-          <circle cx="198" cy="36" r="3.5" fill="#0284c7"/>
-          <circle cx="110" cy="60" r="3" fill="#6ee7b7"/>
-          <circle cx="128" cy="58" r="3.5" fill="#6ee7b7"/>
-          <circle cx="118" cy="65" r="3" fill="#6ee7b7"/>
-        </svg>
-      </div>`,
-      `<div class="card-banner" style="background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);">
-        <svg width="220" height="76" viewBox="0 0 240 84" fill="none">
-          <rect x="36" y="42" width="18" height="28" rx="4" fill="#fdba74"/>
-          <rect x="66" y="32" width="18" height="38" rx="4" fill="#fb923c"/>
-          <rect x="96" y="38" width="18" height="32" rx="4" fill="#fdba74"/>
-          <rect x="126" y="22" width="18" height="48" rx="4" fill="#f97316"/>
-          <rect x="156" y="16" width="18" height="54" rx="4" fill="#ea580c"/>
-          <rect x="186" y="26" width="18" height="44" rx="4" fill="#fb923c"/>
-        </svg>
-      </div>`
-    ];
+    (function () {
+      var tablist = document.querySelector('[role="tablist"]');
+      if (tablist) {
+        var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+        function activateTab(nextTab) {
+          tabs.forEach(function (tab) {
+            var isSelected = tab === nextTab;
+            tab.setAttribute('aria-selected', String(isSelected));
+            tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+            tab.classList.toggle('border-light-primary', isSelected);
+            tab.classList.toggle('text-light-primary', isSelected);
+            tab.classList.toggle('border-transparent', !isSelected);
+            tab.classList.toggle('text-light-on-surface-variant', !isSelected);
 
-    const DUMMY_APPS = [
-      {
-        id: "demo-kinetics",
-        title: "Enzyme Kinetics Explorer",
-        runtime: "R Shiny",
-        description: "Interactive Michaelis-Menten curve fitting with custom substrate inhibition parameters and downloadable plots.",
-        url: "./apps/demo-kinetics/"
-      },
-      {
-        id: "demo-proteomics",
-        title: "Volcano Plot & Pathway Viewer",
-        runtime: "R Shiny",
-        description: "Filter differential expression thresholds dynamically and inspect enriched biological pathways in real time.",
-        url: "./apps/demo-proteomics/"
-      },
-      {
-        id: "demo-forecast",
-        title: "Demand & Inventory Simulator",
-        runtime: "Python Shiny",
-        description: "Monte Carlo safety-stock simulator modeling lead-time variance across multi-region warehouses.",
-        url: "./apps/demo-forecast/"
-      }
-    ];
-
-    function resolveShareUrl(relativePath) {
-      try {
-        return new URL(relativePath, window.location.href).href;
-      } catch (_) {
-        const cleanPath = relativePath.replace(/^\.\//, "");
-        return `https://shinygate.github.io/${cleanPath}`;
-      }
-    }
-
-    function renderCards(apps, isDummy = false) {
-      const grid = document.getElementById("app-grid");
-      const count = document.getElementById("app-count");
-      count.textContent = `${apps.length} app${apps.length === 1 ? "" : "s"}${isDummy ? " (Sample Placeholders)" : ""}`;
-
-      grid.innerHTML = apps.map((app, idx) => {
-        const rawPath = app.url || `./apps/${app.id}/`;
-        const shareUrl = resolveShareUrl(rawPath);
-        const isPython = (app.runtime || "").toLowerCase().includes("python");
-        const bannerHtml = app.thumbnail
-          ? `<div class="card-banner"><img src="${escapeHtml(app.thumbnail)}" alt="${escapeHtml(app.title)}" style="width:100%;height:100%;object-fit:cover;"/></div>`
-          : CARD_GRAPHICS[idx % CARD_GRAPHICS.length];
-
-        return `
-          <article class="card">
-            <div>
-              ${bannerHtml}
-              <div class="card-body">
-                <div>
-                  <div class="card-top">
-                    <h3>${escapeHtml(app.title)}</h3>
-                    <span class="tag ${isPython ? "python" : ""}">${escapeHtml(app.runtime || "R Shiny")}</span>
-                  </div>
-                  <p>${escapeHtml(app.description)}</p>
-                </div>
-                <div class="card-footer">
-                  <a href="${escapeHtml(rawPath)}" class="btn btn-primary">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                      <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                    </svg>
-                    Play App
-                  </a>
-                  <button class="copy-link" onclick="copyShareUrl('${escapeHtml(shareUrl)}', this)">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                    Share Link
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function copyShareUrl(url, btn) {
-      navigator.clipboard.writeText(url).then(() => {
-        const prev = btn.innerHTML;
-        btn.textContent = "✓ Copied!";
-        btn.style.color = "var(--accent-emerald)";
-        setTimeout(() => {
-          btn.innerHTML = prev;
-          btn.style.color = "";
-        }, 1600);
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[s]));
-    }
-
-    async function loadShowcase() {
-      try {
-        const res = await fetch("./apps.json", { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            renderCards(data, false);
-            return;
-          }
+            var panelId = tab.getAttribute('aria-controls');
+            var panel = panelId ? document.getElementById(panelId) : null;
+            if (panel) {
+              if (isSelected) {
+                panel.removeAttribute('hidden');
+              } else {
+                panel.setAttribute('hidden', '');
+              }
+            }
+          });
         }
-      } catch (_) {}
-      renderCards(DUMMY_APPS, true);
-    }
 
-    loadShowcase();
+        tabs.forEach(function (tab, index) {
+          tab.addEventListener('click', function () {
+            activateTab(tab);
+          });
+          tab.addEventListener('keydown', function (event) {
+            var nextIndex = null;
+            if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+            if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+            if (event.key === 'Home') nextIndex = 0;
+            if (event.key === 'End') nextIndex = tabs.length - 1;
+            if (nextIndex !== null) {
+              event.preventDefault();
+              tabs[nextIndex].focus();
+              activateTab(tabs[nextIndex]);
+            }
+          });
+        });
+      }
+
+      var shareButtons = document.querySelectorAll('.share-link-btn');
+      shareButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var url = btn.getAttribute('data-share-url') || window.location.href;
+          var labelEl = btn.querySelector('[data-design-text-token]');
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).catch(function () {});
+            }
+          } catch (e) {}
+          if (labelEl) {
+            var originalText = labelEl.textContent;
+            labelEl.textContent = 'Copied Link';
+            setTimeout(function () {
+              labelEl.textContent = originalText;
+            }, 1500);
+          }
+        });
+      });
+    })();
   </script>
-</body>
-</html>
+
+
+</body></html>
